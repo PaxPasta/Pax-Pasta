@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pax Pasta | QR Tanıtım</title>
+  <meta name="description" content="Pax Pasta tanıtım ve hızlı sipariş sayfası.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    .card { @apply rounded-3xl border border-neutral-800 bg-neutral-900/70 shadow-xl; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-neutral-950 via-neutral-900 to-neutral-950 text-white">
+  <script>
+    // === Hızlı Özelleştirme Alanı ===
+    const INFO = {
+      restaurantName: "Pax Pasta",
+      tagline: "More than a pasta — Şehrin en iyi taze makarnası!",
+      phone: "+90 5XX XXX XX XX",
+      whatsapp: "https://wa.me/90XXXXXXXXXX?text=Merhaba%2C%20men%C3%BCn%C3%BCz%C3%BC%20g%C3%B6rebilir%20miyim%3F",
+      instagram: "https://instagram.com/paxpastaclub",
+      address: "Mahalle Cad. No:12, İlçe / Şehir",
+      maps: "https://maps.app.goo.gl/XXXXXXXX",
+      openingHours: [
+        { day: "Pzt–Cum", hours: "11:30 – 22:30" },
+        { day: "Cmt", hours: "12:00 – 23:30" },
+        { day: "Paz", hours: "12:00 – 22:00" },
+      ],
+      mainLink: "https://example.com/menu.pdf", // Menü/Tanıtım ana linki (büyük QR)
+      delivery: [
+        { name: "Yemeksepeti", url: "https://www.yemeksepeti.com/restaurant/m10j/pax-pasta-m10j?utm_source=google&utm_medium=cpc&utm_campaign=19731861493&sem_tracker=19731861493&affiliateid=ganbr700010&cid=ganbr700010&gad_source=1&gad_campaignid=19723092846&gbraid=0AAAAADssUlkVliLWjG4yB1XsbyfCVFLpJ&gclid=Cj0KCQjwrJTGBhCbARIsANFBfguT_Tyy17Mo3C8hhnMm87WSb3G5tpov1M68_BlEs-0xcX1w3mJYFREaAm_lEALw_wcB" },
+        // Trendyol Go için doğrudan link yok; aşağıda bilgilendirme kartı ile çözüldü.
+      ],
+    };
+  </script>
+
+  <!-- Hero -->
+  <header class="mx-auto max-w-5xl px-6 pt-12 pb-8">
+    <div class="flex flex-col md:flex-row items-center gap-8">
+      <div class="flex-1 text-center md:text-left">
+        <h1 id="title" class="text-4xl md:text-5xl font-bold tracking-tight"></h1>
+        <p id="tagline" class="mt-3 text-lg md:text-xl text-neutral-300"></p>
+        <div id="cta" class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3"></div>
+      </div>
+
+      <!-- Ana QR -->
+      <div class="card w-full md:w-auto">
+        <div class="p-6 flex flex-col items-center">
+          <span class="text-sm text-neutral-400 mb-2">Menü & Tanıtım</span>
+          <div class="p-4 bg-white rounded-2xl" id="qr-main"></div>
+          <a id="main-link" target="_blank" rel="noreferrer" class="mt-3 text-sm text-neutral-300 underline underline-offset-4">Linki aç</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Öne Çıkanlar -->
+  <section class="mx-auto max-w-5xl px-6 py-8 grid md:grid-cols-3 gap-5">
+    <div class="card"><div class="p-6">
+      <h3 class="text-lg font-semibold">Taze Günlük Makarna</h3>
+      <p class="mt-2 text-neutral-300 text-sm leading-relaxed">Her gün elde açılan hamurla üretilen makarnalar.</p>
+    </div></div>
+    <div class="card"><div class="p-6">
+      <h3 class="text-lg font-semibold">Şef Sosları</h3>
+      <p class="mt-2 text-neutral-300 text-sm leading-relaxed">Alfredo, Arrabbiata, Pesto — dengeli ve lezzetli reçeteler.</p>
+    </div></div>
+    <div class="card"><div class="p-6">
+      <h3 class="text-lg font-semibold">Hızlı Teslimat</h3>
+      <p class="mt-2 text-neutral-300 text-sm leading-relaxed">%80 paket — sıcak ve hızlı servis.</p>
+    </div></div>
+  </section>
+
+  <!-- İletişim & Saatler -->
+  <section class="mx-auto max-w-5xl px-6 pb-16 grid lg:grid-cols-3 gap-6">
+    <div class="card lg:col-span-2"><div class="p-6">
+      <h2 class="text-xl font-semibold mb-4">Bize Ulaşın</h2>
+      <div class="grid md:grid-cols-2 gap-4 text-neutral-200 text-sm">
+        <div>
+          <div class="text-neutral-400">Telefon</div>
+          <a id="phone" class="font-medium"></a>
+        </div>
+        <div>
+          <div class="text-neutral-400">Instagram</div>
+          <a id="instagram" class="font-medium" target="_blank" rel="noreferrer"></a>
+        </div>
+        <div>
+          <div class="text-neutral-400">Adres</div>
+          <div id="address" class="font-medium"></div>
+        </div>
+        <div>
+          <div class="text-neutral-400">Haritada Aç</div>
+          <a id="maps" target="_blank" rel="noreferrer" class="font-medium">Google Maps</a>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="card"><div class="p-6">
+      <h2 class="text-xl font-semibold mb-4">Çalışma Saatleri</h2>
+      <ul id="hours" class="space-y-2"></ul>
+    </div></div>
+  </section>
+
+  <!-- Platform QR'ları -->
+  <section class="mx-auto max-w-5xl px-6 pb-20">
+    <h2 class="text-xl font-semibold mb-5">Hızlı Erişim QR Kodları</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="card"><div class="p-5 flex flex-col items-center">
+        <span class="text-sm text-neutral-400 mb-2">Yemeksepeti</span>
+        <div class="p-3 bg-white rounded-2xl" id="qr-ys"></div>
+        <a id="ys-link" target="_blank" rel="noreferrer" class="mt-2 text-xs text-neutral-300 underline underline-offset-4">Linki aç</a>
+      </div></div>
+
+      <div class="card"><div class="p-5 flex flex-col items-center">
+        <span class="text-sm text-neutral-400 mb-2">WhatsApp</span>
+        <div class="p-3 bg-white rounded-2xl" id="qr-wa"></div>
+        <a id="wa-link" target="_blank" rel="noreferrer" class="mt-2 text-xs text-neutral-300 underline underline-offset-4">Linki aç</a>
+      </div></div>
+
+      <div class="card"><div class="p-5 flex flex-col items-center">
+        <span class="text-sm text-neutral-400 mb-2">Harita</span>
+        <div class="p-3 bg-white rounded-2xl" id="qr-map"></div>
+        <a id="map-link" target="_blank" rel="noreferrer" class="mt-2 text-xs text-neutral-300 underline underline-offset-4">Linki aç</a>
+      </div></div>
+
+      <div class="card"><div class="p-5 flex flex-col items-center">
+        <span class="text-sm text-neutral-400 mb-2">Trendyol Go</span>
+        <div class="p-3 bg-white rounded-2xl" id="qr-ty"></div>
+        <div class="mt-2 text-center text-xs text-neutral-400">Uygulamada “Pax Pasta” arayın</div>
+        <a id="ty-link" target="_blank" rel="noreferrer" class="mt-2 text-xs text-neutral-300 underline underline-offset-4">Uygulamayı indir</a>
+      </div></div>
+    </div>
+  </section>
+
+  <footer class="pb-16 px-6">
+    <div class="mx-auto max-w-5xl text-center text-neutral-500 text-sm">
+      © <span id="year"></span> Pax Pasta · Lezzet paylaştıkça güzel
+    </div>
+  </footer>
+
+  <script>
+    // Metinleri doldur
+    document.getElementById("title").textContent = INFO.restaurantName;
+    document.getElementById("tagline").textContent = INFO.tagline;
+    document.getElementById("main-link").href = INFO.mainLink;
+    document.getElementById("phone").href = "tel:" + INFO.phone.replace(/\\s+/g, "");
+    document.getElementById("phone").textContent = INFO.phone;
+    document.getElementById("instagram").href = INFO.instagram;
+    try {
+      const ig = new URL(INFO.instagram).pathname.replace("/", "");
+      document.getElementById("instagram").textContent = "@" + ig;
+    } catch { document.getElementById("instagram").textContent = INFO.instagram; }
+    document.getElementById("address").textContent = INFO.address;
+    document.getElementById("maps").href = INFO.maps;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Çalışma saatleri
+    const hoursEl = document.getElementById("hours");
+    INFO.openingHours.forEach(o => {
+      const li = document.createElement("li");
+      li.className = "flex justify-between text-neutral-200";
+      li.innerHTML = `<span>${o.day}</span><span class="font-medium">${o.hours}</span>`;
+      hoursEl.appendChild(li);
+    });
+
+    // CTA butonları
+    const cta = document.getElementById("cta");
+    (INFO.delivery || []).forEach(d => {
+      const a = document.createElement("a");
+      a.href = d.url; a.target = "_blank"; a.rel = "noreferrer";
+      a.className = "rounded-2xl px-5 py-3 bg-white/10 hover:bg-white/20 transition shadow-lg";
+      a.textContent = d.name + " ile Sipariş";
+      cta.appendChild(a);
+    });
+    const waBtn = document.createElement("a");
+    waBtn.href = INFO.whatsapp; waBtn.target = "_blank"; waBtn.rel = "noreferrer";
+    waBtn.className = "rounded-2xl px-5 py-3 bg-white/10 hover:bg-white/20 transition shadow-lg";
+    waBtn.textContent = "WhatsApp";
+    cta.appendChild(waBtn);
+
+    // QR’ları üret
+    new QRCode(document.getElementById("qr-main"), { text: INFO.mainLink, width: 192, height: 192 });
+    const ysUrl = (INFO.delivery[0] && INFO.delivery[0].url) ? INFO.delivery[0].url : INFO.mainLink;
+    new QRCode(document.getElementById("qr-ys"), { text: ysUrl, width: 128, height: 128 });
+    document.getElementById("ys-link").href = ysUrl;
+
+    new QRCode(document.getElementById("qr-wa"), { text: INFO.whatsapp, width: 128, height: 128 });
+    document.getElementById("wa-link").href = INFO.whatsapp;
+
+    new QRCode(document.getElementById("qr-map"), { text: INFO.maps, width: 128, height: 128 });
+    document.getElementById("map-link").href = INFO.maps;
+
+    // Trendyol Go: mağaza linki olmadığından, uygulama indirme sayfasına yönlendirme
+    const tyStore = (navigator.userAgent.match(/Android/i))
+      ? "https://play.google.com/store/apps/details?id=trendyol.com"
+      : "https://apps.apple.com/tr/app/trendyol/id524362642";
+    new QRCode(document.getElementById("qr-ty"), { text: tyStore, width: 128, height: 128 });
+    document.getElementById("ty-link").href = tyStore;
+  </script>
+</body>
+</html>
